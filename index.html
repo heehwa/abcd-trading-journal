@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABCD Trading Journal - 프랍펌뽀개기</title>
+<style>
+  :root {
+    --bg: #0a1628;
+    --card: #112240;
+    --gold: #d4af37;
+    --green: #39ff14;
+    --text: #e0e0e0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 20px;
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 12px;
+  }
+  .header h1 {
+    margin: 0;
+    color: var(--gold);
+    font-size: 28px;
+  }
+  .channel {
+    color: var(--green);
+    font-weight: bold;
+    font-size: 18px;
+  }
+  .date-row {
+    margin-bottom: 20px;
+    font-size: 16px;
+  }
+  .date-row input {
+    background: transparent;
+    border: none;
+    color: var(--gold);
+    font-size: 16px;
+    font-weight: bold;
+  }
+  .section {
+    background: var(--card);
+    border: 1px solid #1e3a5f;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 0 12px rgba(57, 255, 20, 0.08);
+  }
+  .section h2 {
+    margin: 0 0 8px 0;
+    color: var(--gold);
+    font-size: 20px;
+  }
+  .section h2 span {
+    font-size: 28px;
+    margin-right: 8px;
+  }
+  .question {
+    color: #aaa;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+  label {
+    display: inline-block;
+    margin-right: 16px;
+    margin-bottom: 6px;
+    cursor: pointer;
+  }
+  textarea {
+    width: 100%;
+    min-height: 60px;
+    background: #0d1b2a;
+    border: 1px solid #1e3a5f;
+    border-radius: 8px;
+    color: var(--text);
+    padding: 8px;
+    font-family: inherit;
+    resize: vertical;
+  }
+  .screenshot-area {
+    margin-top: 10px;
+  }
+  .screenshot-area input[type="file"] {
+    margin-bottom: 8px;
+  }
+  .preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .preview img {
+    max-width: 180px;
+    max-height: 120px;
+    border-radius: 6px;
+    border: 1px solid #1e3a5f;
+  }
+  .footer {
+    text-align: center;
+    margin-top: 30px;
+    padding: 12px;
+    background: var(--green);
+    color: #000;
+    font-weight: bold;
+    border-radius: 8px;
+  }
+  @media print {
+    body { background: white; color: black; }
+    .section { border: 1px solid #ccc; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>ABCD TRADING JOURNAL</h1>
+    <div class="channel">프랍펌뽀개기</div>
+  </div>
+</div>
+
+<div class="date-row">
+  Date: <input type="date" id="tradeDate">
+</div>
+
+<div class="section" id="sectionA">
+  <h2><span>A</span> ALREADY AGREED</h2>
+  <div class="question">Where are the trapped traders?</div>
+  <label><input type="checkbox"> Yes, clear trapped traders</label>
+  <label><input type="checkbox"> Partial / unclear</label>
+  <label><input type="checkbox"> No clear trap</label>
+  <textarea placeholder="Notes..."></textarea>
+  <div class="screenshot-area">
+    <input type="file" accept="image/*" multiple onchange="previewImages(this, 'previewA')">
+    <div class="preview" id="previewA"></div>
+  </div>
+</div>
+
+<div class="section" id="sectionB">
+  <h2><span>B</span> BIAS-ALIGNED</h2>
+  <div class="question">How aligned with bias? How quickly breakevenable?</div>
+  <label><input type="checkbox"> Strongly aligned</label>
+  <label><input type="checkbox"> Moderately aligned</label>
+  <label><input type="checkbox"> Weak alignment</label>
+  <label><input type="checkbox"> Quick to BE possible</label>
+  <textarea placeholder="Notes..."></textarea>
+  <div class="screenshot-area">
+    <input type="file" accept="image/*" multiple onchange="previewImages(this, 'previewB')">
+    <div class="preview" id="previewB"></div>
+  </div>
+</div>
+
+<div class="section" id="sectionC">
+  <h2><span>C</span> CONTROLLABLES</h2>
+  <div class="question">Fully commitable to Risk & TP?</div>
+  <label><input type="checkbox"> Risk defined</label>
+  <label><input type="checkbox"> TP defined</label>
+  <label><input type="checkbox"> Fully commitable</label>
+  <label><input type="checkbox"> Not fully commitable</label>
+  <textarea placeholder="Notes..."></textarea>
+  <div class="screenshot-area">
+    <input type="file" accept="image/*" multiple onchange="previewImages(this, 'previewC')">
+    <div class="preview" id="previewC"></div>
+  </div>
+</div>
+
+<div class="section" id="sectionD">
+  <h2><span>D</span> DETACH</h2>
+  <div class="question">Detach from the outcome.</div>
+  <label><input type="checkbox"> Detached</label>
+  <label><input type="checkbox"> Still attached</label>
+  <label><input type="checkbox"> Need reminder</label>
+  <textarea placeholder="Notes..."></textarea>
+  <div class="screenshot-area">
+    <input type="file" accept="image/*" multiple onchange="previewImages(this, 'previewD')">
+    <div class="preview" id="previewD"></div>
+  </div>
+</div>
+
+<div class="footer">
+  FOCUS ON PROCESS | 프랍펌뽀개기
+</div>
+
+<script>
+  document.getElementById('tradeDate').valueAsDate = new Date();
+
+  function previewImages(input, previewId) {
+    const preview = document.getElementById(previewId);
+    preview.innerHTML = '';
+    if (input.files) {
+      Array.from(input.files).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = document.createElement('img');
+          img.src = e.target.result;
+          preview.appendChild(img);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+  }
+</script>
+
+</body>
+</html>
